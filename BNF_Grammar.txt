@@ -1,0 +1,102 @@
+============================================================
+YU Assembly - BNF Grammar
+CSE351 Programming Languages, Spring 2026
+============================================================
+
+Notation used:
+    ::=         "is defined as"
+    |           alternative
+    "..."       terminal symbol (literal text)
+    <name>      non-terminal symbol
+    {X}         zero or more repetitions of X
+
+------------------------------------------------------------
+Top-level structure
+------------------------------------------------------------
+
+<program>             ::= <statement_list>
+
+<statement_list>      ::= <statement>
+                        | <statement_list> <statement>
+
+<statement>           ::= <labeled_instruction>
+                        | <instruction>
+
+<labeled_instruction> ::= <label> ":" <instruction>
+
+<label>               ::= <identifier>
+
+------------------------------------------------------------
+Instructions
+------------------------------------------------------------
+
+<instruction>         ::= <mov_instr>
+                        | <load_instr>
+                        | <store_instr>
+                        | <addi_instr>
+                        | <add_instr>
+                        | <and_instr>
+                        | <or_instr>
+                        | <xor_instr>
+                        | <branch_instr>
+
+<mov_instr>           ::= "mov"   <register> "," <immediate>
+<load_instr>          ::= "load"  <register> "," "mem" "[" <mem_addr> "]"
+<store_instr>         ::= "store" <register> "," "mem" "[" <mem_addr> "]"
+<addi_instr>          ::= "addi"  <register> "," <register> "," <immediate>
+<add_instr>           ::= "add"   <register> "," <register> "," <register>
+<and_instr>           ::= "and"   <register> "," <register> "," <register>
+<or_instr>            ::= "or"    <register> "," <register> "," <register>
+<xor_instr>           ::= "xor"   <register> "," <register> "," <register>
+
+<branch_instr>        ::= <branch_op> <register> "," <register> "," <label_ref>
+<branch_op>           ::= "blt" | "bgt" | "beq"
+
+------------------------------------------------------------
+Memory addressing
+------------------------------------------------------------
+
+<mem_addr>            ::= <register>
+                        | <register> "+" <number>
+                        | <register> "-" <number>
+
+------------------------------------------------------------
+Lexical building blocks
+------------------------------------------------------------
+
+<register>            ::= "R0" | "R1" | "R2" | "R3"
+                        | "R4" | "R5" | "R6" | "R7"
+
+<immediate>           ::= <number>
+                        | "-" <number>
+
+<number>              ::= <digit> { <digit> }
+
+<label_ref>           ::= <identifier>
+
+<identifier>          ::= <letter> { <letter> | <digit> | "_" }
+
+<letter>              ::= "A" | "B" | ... | "Z"
+                        | "a" | "b" | ... | "z"
+
+<digit>               ::= "0" | "1" | "2" | "3" | "4"
+                        | "5" | "6" | "7" | "8" | "9"
+
+------------------------------------------------------------
+Notes
+------------------------------------------------------------
+
+1. Only registers R0..R7 are recognised by the lexer; an
+   identifier of the form R<n> with n >= 8 produces a
+   lexical error.
+
+2. The keywords  mov, load, store, addi, add, and, or, xor,
+   blt, bgt, beq, mem  are reserved and cannot appear as
+   labels or label references.
+
+3. White-space (spaces, tabs, newlines) is not significant
+   between tokens. Comments start with "//" or "#" and run
+   to the end of the line.
+
+4. The "mov" instruction requires a register as its first
+   operand. Any other token there results in a syntax error.

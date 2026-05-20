@@ -1,0 +1,5 @@
+// invalid1.yu  -- Rule 5: R8 is not a valid register.
+// Expected: lexical error reported by the lexer.
+
+    mov R8, 0
+    addi R1, R2, 3

@@ -1,0 +1,32 @@
+// valid2.yu -- two consecutive loops, chained and/or/xor,
+// negative immediate, all three memory addressing forms,
+// and a program without any loop (the tail block).
+
+    mov R0, 0
+    mov R1, 16
+    mov R2, 64
+    mov R3, 8
+
+// First loop: zero-out memory [64..71].
+LOOP1:
+    store R0, mem[R2]
+    addi  R2, R2, 1
+    blt   R2, R1, LOOP1     // backward branch -> loop
+
+// Second loop: chained logical operations on every cell.
+    mov R4, 0
+    mov R5, 8
+LOOP2:
+    load R6, mem[R4]
+    and  R6, R6, R0
+    or   R6, R6, R3
+    xor  R6, R6, R3
+    store R6, mem[R4+0]
+    addi  R4, R4, 1
+    blt   R4, R5, LOOP2
+
+// Straight-line tail: no loop here, just exercises mem[REG-N]
+// and a negative immediate.
+    load  R7, mem[R5-1]
+    addi  R7, R7, -1
+    store R7, mem[R5]

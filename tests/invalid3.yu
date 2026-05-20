@@ -1,0 +1,7 @@
+// invalid3.yu  -- Rule 8: instructions must strictly follow the
+// defined syntax.  Here the load instruction is missing the
+// "mem" keyword around its address operand, and the second
+// instruction uses a malformed memory expression.
+
+    load R1, [R2]
+    store R3, mem[R4 + R5]   // address must be REG (+/- NUMBER), not REG + REG

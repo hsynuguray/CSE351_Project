@@ -1,0 +1,6 @@
+// invalid2.yu  -- Rule 6: the first operand of "mov" must be a
+// register, and Rule 7: missing commas are syntax errors.
+// Two separate violations are present.
+
+    mov FOO, 0           // first operand is a label, not a register
+    addi R1 R2, 3        // missing comma between R1 and R2

@@ -1,0 +1,22 @@
+// valid3.yu -- multiple labels, a *forward* branch (which is
+// NOT a loop and must not be unrolled), and a backward branch
+// later on with a step of 2 per iteration so unrolling
+// produces an offset of +2 in the duplicated body.
+
+    mov R0, 0
+    mov R1, 100
+    mov R2, 50
+    beq R0, R1, SKIP        // forward branch -- not a loop
+    mov R3, 1               // (dead unless we ever fix R0/R1)
+
+SKIP:
+    mov R4, 0
+    mov R5, 20
+
+DOUBLE_STEP:
+    load  R6, mem[R4+0]
+    store R6, mem[R4+10]
+    addi  R4, R4, 2
+    blt   R4, R5, DOUBLE_STEP
+
+    mov R7, 0
